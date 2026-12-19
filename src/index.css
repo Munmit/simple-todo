@@ -1,0 +1,44 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.4;
+  color: #1d1d1f;
+  background: #f6f6f8;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+/* REQ-29: one fluid layout from 360 px up; nothing has a fixed width wider than the screen. */
+.app { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+h1 { font-size: 1.4rem; margin: 0.5rem 0; }
+
+.sign-in { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-top: 25vh; }
+
+button { font: inherit; padding: 0.4rem 0.75rem; border: 1px solid #c7c7cc; border-radius: 6px; background: #fff; cursor: pointer; }
+button.primary { background: #2563eb; border-color: #2563eb; color: #fff; padding: 0.6rem 1.2rem; }
+button.link { border: none; background: none; padding: 0.2rem 0.3rem; color: #2563eb; }
+button.danger { color: #b91c1c; }
+input:not([type='checkbox']) { font: inherit; padding: 0.4rem 0.5rem; border: 1px solid #c7c7cc; border-radius: 6px; min-width: 0; flex: 1; }
+input[type='checkbox'] { width: 1.2rem; height: 1.2rem; flex: none; margin-top: 0.2rem; }
+
+.add-form, .inline-form { display: flex; gap: 0.4rem; margin: 0.5rem 0; flex-wrap: wrap; }
+.inline-form { flex: 1; min-width: 0; }
+
+.topics, .steps { list-style: none; padding: 0; margin: 0; }
+.topic { background: #fff; border-radius: 10px; padding: 0.75rem; margin: 0.75rem 0; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.topic-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; flex-wrap: wrap; }
+.topic-name .name { font-weight: 600; }
+.topic-meta { display: flex; gap: 0.5rem; align-items: center; white-space: nowrap; }
+.status { font-size: 0.85rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: #e5e7eb; }
+.status-in-progress { background: #dbeafe; }
+.status-done { background: #dcfce7; }
+
+.bar { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 0.5rem 0; overflow: hidden; }
+.bar-fill { height: 100%; background: #2563eb; }
+
+.step { display: flex; align-items: flex-start; gap: 0.4rem; padding: 0.25rem 0; }
+.editable { display: inline-flex; align-items: baseline; gap: 0.25rem; flex-wrap: wrap; min-width: 0; flex: 1; }
+/* A-3: no length limit; long names wrap instead of widening the page. */
+.name { overflow-wrap: anywhere; }
+.muted { color: #6b7280; }
