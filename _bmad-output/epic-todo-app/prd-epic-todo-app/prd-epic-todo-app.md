@@ -3,7 +3,7 @@ title: "Learning Tracker — Epic PRD"
 template: prd-epic
 label: "Epic PRD"
 version: 1.2.0
-status: draft
+status: final
 created: "2026-12-19"
 updated: "2026-12-19"
 sources: []
@@ -12,8 +12,6 @@ sources: []
 # Learning Tracker — Epic PRD
 
 ## Table of Contents
-<!-- open -->
-
 - [Context](#context) — problem, owner, success measure, what is out
 - [Invariants](#invariants) — rules that always hold
 - [Journeys and flows](#journeys-and-flows) — UJ-1..UJ-4
@@ -24,10 +22,9 @@ sources: []
 - [Product specifics](#product-specifics) — platforms
 - [Chunky story slice map](#chunky-story-slice-map) — 3 stories, coverage matrix
 - [Open questions](#open-questions)
+- [Assumptions](#assumptions) — accepted defaults to revisit
 
 ## Context
-<!-- open -->
-
 **Problem and who has it:** The owner (one person) learns several topics at once and has no single place to see what they are learning and how far along each topic is.
 
 **What it is:** Learning Tracker, a web app where the owner adds topics, breaks each topic into steps, and ticks steps off. Each topic shows a percentage and a status computed from its steps.
@@ -41,17 +38,13 @@ sources: []
 **Key result:**
 - **OKR-1 — Daily use:** The owner uses Learning Tracker every day for a week. Passable: 5 of 7 days. Good: 7 of 7 days. Excellent: 14 days in a row. Measured by the active-days count (see [Instrumentation](#instrumentation)).
 
-**Out for v1** [ASSUMPTION: proposed by John, not yet confirmed]: editing while offline, reminders, target dates, notes or links on topics and steps, sharing with other people, tags or categories, charts and statistics, dark mode, reordering topics or steps.
+**Out for v1:** editing while offline, reminders, target dates, notes or links on topics and steps, sharing with other people, tags or categories, charts and statistics, dark mode, reordering topics or steps.
 
 ## Invariants
-<!-- open -->
-
 - **INV-1 — Own data only:** The app shall show each Google account only the topics and steps that this account created.
 - **INV-2 — Computed progress:** The app shall derive each topic's progress and status from the topic's steps only.
 
 ## Journeys and flows
-<!-- open -->
-
 **UJ-1 — The owner starts tracking a new topic (laptop)**
 1. The owner opens Learning Tracker and sees a "Sign in with Google" screen. (REQ-01, REQ-02)
 2. The owner signs in and sees an empty topic list with an empty-state message. (REQ-03, REQ-28)
@@ -90,14 +83,12 @@ flowchart LR
 ```
 
 ## Requirements
-<!-- open -->
-
 Sign-in and sync
 - **REQ-01 — Signed-out screen:** WHILE the owner is signed out, the app shall show only the "Sign in with Google" screen.
 - **REQ-02 — Google sign-in:** WHEN the owner chooses "Sign in with Google", the app shall sign the owner in with the owner's Google account.
 - **REQ-03 — Show own topics:** WHEN the owner signs in, the app shall show the topics of that Google account.
 - **REQ-04 — Sign out:** WHEN the owner chooses "Sign out", the app shall remove the owner's topics from the screen.
-- **REQ-05 — Sync between devices:** WHEN the owner saves a change on one device, the app shall show the change on other devices within 10 seconds. [ASSUMPTION: 10 seconds]
+- **REQ-05 — Sync between devices:** WHEN the owner saves a change on one device, the app shall show the change on other devices within 10 seconds.
 - **REQ-06 — Offline read-only view:** IF the device loses its connection, THEN the app shall keep showing the last loaded topics and steps.
 - **REQ-07 — Offline banner:** WHILE the device is offline, the app shall show an "Offline — read-only" banner.
 - **REQ-08 — Offline controls disabled:** WHILE the device is offline, the app shall disable every add, edit, delete and tick control.
@@ -127,7 +118,7 @@ Filters and tidy-up
 - **REQ-24 — Filters:** WHEN the owner picks a filter, the app shall show only topics that match it: All, Active (Not started or In progress), or Done.
 - **REQ-25 — Confirm clear done:** WHEN the owner chooses "Clear done", the app shall ask for confirmation.
 - **REQ-26 — Clear done:** WHEN the owner confirms "Clear done", the app shall remove every topic with status "Done".
-- **REQ-27 — Remember filter:** WHEN the owner reopens the app on a device, the app shall show the filter last picked on that device. [ASSUMPTION]
+- **REQ-27 — Remember filter:** WHEN the owner reopens the app on a device, the app shall show the filter last picked on that device.
 - **REQ-28 — Empty state:** IF no topics match the picked filter, THEN the app shall show a message that names the filter.
 
 Layout and measurement
@@ -135,19 +126,17 @@ Layout and measurement
 - **REQ-30 (OKR-1) — Active days:** The app shall show the number of days, out of the last 7, on which the owner saved at least one change.
 
 ## Rules, edge cases and failure modes
-<!-- open -->
-
 | Case | What the app does |
 |---|---|
 | Empty or spaces-only name | Does not add the topic or step (REQ-12) |
-| Very long name | Wraps the text; no length limit [ASSUMPTION] |
+| Very long name | Wraps the text; no length limit (A-3) |
 | Topic with no steps | 0%, Not started; cannot become Done (REQ-21, REQ-23) |
 | 2 of 3 steps ticked (66.7%) | Shows 66%; 299 of 300 shows 99%, never 100% before Done (REQ-20) |
 | Last ticked step unticked | Topic goes from Done back to In progress (REQ-22) |
 | New step added to a Done topic | Topic goes back to In progress (REQ-22) |
 | Device offline | Read-only view, banner, controls disabled (REQ-06–REQ-08) |
 | Save rejected by the data service | Error message, screen unchanged (REQ-10) |
-| Same item edited on two devices at once | Last saved change wins [ASSUMPTION] |
+| Same item edited on two devices at once | Last saved change wins (A-1) |
 | Another Google account signs in | Sees only its own (empty) topic list (INV-1) |
 | Delete topic / Clear done | Asks first; delete step does not ask (REQ-14, REQ-19, REQ-25) |
 
@@ -161,15 +150,11 @@ stateDiagram-v2
 ```
 
 ## Instrumentation
-<!-- open -->
-
 | Measure | Proves | Where it is read | By whom |
 |---|---|---|---|
 | Active days in the last 7 (REQ-30) | OKR-1 bands | On the app's main screen | The owner |
 
 ## Seams
-<!-- open -->
-
 | Other side | What the app needs | Owner | When it is unavailable |
 |---|---|---|---|
 | Google sign-in | Proof of the owner's Google account | Google | Signed-out screen with an error message |
@@ -177,14 +162,10 @@ stateDiagram-v2
 | GitHub Pages | Host the app files | Owner's GitHub account | App does not load |
 
 ## Product specifics
-<!-- open -->
-
 ### Platforms
-Current Chrome, Safari and Firefox on a laptop and on a phone [ASSUMPTION]. One layout that adapts from 360 px phone width to laptop width (REQ-29). No app-store app.
+Current Chrome, Safari and Firefox on a laptop and on a phone (A-4). One layout that adapts from 360 px phone width to laptop width (REQ-29). No app-store app.
 
 ## Chunky story slice map
-<!-- open -->
-
 | Story | Outcome | Journeys |
 |---|---|---|
 | **S1 — Track a topic** | The owner signs in on the live GitHub Pages site and tracks topics and steps with computed progress | UJ-1 |
@@ -206,8 +187,13 @@ Current Chrome, Safari and Firefox on a laptop and on a phone [ASSUMPTION]. One 
 Uncovered items: none.
 
 ## Open questions
-<!-- open -->
-
 - **OQ-4 — Data service choice** (Supabase, Firebase or other; free tier; Google sign-in support). Owner: Winston (architect). Needed before: S1 build. Blocks: REQ-02, REQ-05.
-- **OQ-5 — Out list for v1.** Owner: product owner. Needed before: final. Confirm the list in [Context](#context).
-- **OQ-6 — Sync delay of 10 seconds.** Owner: product owner. Needed before: S2. Blocks: REQ-05.
+
+## Assumptions
+
+Accepted as written by the owner on 2026-12-19; revisit if they cause trouble during the build.
+
+- **A-1 — Last save wins:** when two devices edit the same item at once, the later save replaces the earlier one. Revisit at: S2.
+- **A-2 — Filter per device:** each device remembers its own last filter (REQ-27). Revisit at: S3.
+- **A-3 — No name length limit:** long names wrap. Revisit at: S1.
+- **A-4 — Browsers:** current Chrome, Safari and Firefox. Revisit at: S1.
