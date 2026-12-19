@@ -1,0 +1,48 @@
+# Todo App epic: stories adopted verbatim from the prd-epic Chunky story slice map (S1-S3).
+# Table order is build order.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Track a topic"
+description = "The owner signs in with Google on the live GitHub Pages site and adds, renames, deletes and ticks topics and steps, with progress and status computed from the steps. A person creates the Supabase project, the Google sign-in client, and turns on GitHub Pages; S2 and S3 build on this story's data store and save path."
+verify = "On the live site the owner signs in, adds TypeScript with four steps, ticks one and sees 25% In progress; a second Google account sees an empty list."
+covers = ["REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-11", "REQ-12", "REQ-13", "REQ-14", "REQ-15", "REQ-16", "REQ-17", "REQ-18", "REQ-19", "REQ-20", "REQ-21", "REQ-22", "REQ-23", "REQ-29"]
+invariants = ["INV-1", "INV-2"]
+context = ["_bmad-output/epic-todo-app/prd-epic-todo-app/prd-epic-todo-app.md"]
+references = ["prd — _bmad-output/epic-todo-app/prd-epic-todo-app/prd-epic-todo-app.md, sections UJ-1, Rules edge cases and failure modes, Seams"]
+after = []
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Same data everywhere"
+description = "A change saved on one device shows on the other within 10 seconds, and an offline device shows the last loaded data read-only with a banner. It uses the data store and save path from Track a topic."
+verify = "Tick a step on the phone and the laptop shows it within 10 seconds without a reload; switch the phone offline and the banner shows with every control disabled."
+covers = ["REQ-05", "REQ-06", "REQ-07", "REQ-08", "REQ-09", "REQ-10"]
+invariants = ["INV-1"]
+context = ["_bmad-output/epic-todo-app/prd-epic-todo-app/prd-epic-todo-app.md"]
+references = ["prd — _bmad-output/epic-todo-app/prd-epic-todo-app/prd-epic-todo-app.md, sections UJ-2, UJ-3, Rules edge cases and failure modes"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Focus and tidy"
+description = "The owner filters topics by All, Active or Done, clears Done topics after a confirmation, sees an empty-state message, and reads the active-days count. It uses the statuses and saved changes from Track a topic, and builds after Same data everywhere because both change the topic list screen and save path."
+verify = "Pick Active and only unfinished topics show; Clear done removes Done topics after a confirmation; the main screen shows Active days: N of the last 7."
+covers = ["REQ-24", "REQ-25", "REQ-26", "REQ-27", "REQ-28", "REQ-30"]
+okrs = ["OKR-1"]
+invariants = ["INV-2"]
+context = ["_bmad-output/epic-todo-app/prd-epic-todo-app/prd-epic-todo-app.md"]
+references = ["prd — _bmad-output/epic-todo-app/prd-epic-todo-app/prd-epic-todo-app.md, sections UJ-4, Instrumentation"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true

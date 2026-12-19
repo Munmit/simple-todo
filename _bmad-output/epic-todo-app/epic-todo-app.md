@@ -117,3 +117,4 @@ Adopted verbatim from the PRD's Chunky story slice map.
 - Decision (2026-12-19): no separate epic PRD; the final prd-epic settles the product questions and stakes are personal.
 - Decision (2026-12-19): OQ-4 settled by the owner — the hosted data service is Supabase (free tier, Google sign-in).
 - Decision (2026-12-19): the epic keeps the title "Todo App"; the product name in the app stays "Learning Tracker" per the PRD.
+- Decision (2026-12-19): stories adopted verbatim from the PRD slice map; build order 1 → 2 → 3, and Focus and tidy waits on Same data everywhere because both change the topic list screen and save path.
